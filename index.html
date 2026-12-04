@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f4a3a">
+<title>Pilih Akses Pengguna | CBT Smansa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  :root{
+    /* ===== PALET WARNA (sesuai gambar) ===== */
+    --bg-atas:#f6fbf7;           /* latar halaman bagian atas */
+    --bg-bawah:#c9e4d4;          /* latar halaman bagian bawah */
+    --hd-1:#0c3f33;              /* header gradasi kiri */
+    --hd-2:#14594a;              /* header gradasi kanan */
+    --emas:#c9a24a;              /* emas utama */
+    --emas-terang:#e9cf86;       /* emas terang */
+    --guru-1:#0d3b31; --guru-2:#1c5a49;     /* kartu Guru */
+    --admin-1:#3a8561; --admin-2:#4f9a76;   /* kartu Admin */
+    --super-1:#efd06d; --super-2:#f7e497;   /* kartu Superadmin */
+    --ukuran-ikon:84px;          /* ukuran gambar ikon di kartu */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:'Poppins','Segoe UI',Tahoma,sans-serif;color:#12301a;
+    background:linear-gradient(180deg,var(--bg-atas) 0%,var(--bg-bawah) 100%) fixed;
+    display:flex;flex-direction:column;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0);
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:relative;color:#fff;
+    background:linear-gradient(120deg,var(--hd-1) 0%,var(--hd-2) 100%);
+    padding:calc(24px + env(safe-area-inset-top,0)) 20px 74px;
+  }
+  .hd{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:16px}
+  .logo{width:56px;height:64px;flex:none;display:grid;place-items:center}
+  .logo img{max-width:100%;max-height:100%;object-fit:contain}
+  .logo svg{width:100%;height:100%}
+  h1{font-family:'Cinzel','Times New Roman',serif;font-weight:600;font-size:clamp(1.35rem,5vw,2.3rem);line-height:1.12;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+  h1 b{color:var(--emas);font-weight:700}
+  .wave{position:absolute;left:0;right:0;bottom:-1px;height:64px;line-height:0;pointer-events:none}
+  .wave svg{width:100%;height:100%;display:block}
+
+  /* ===== Kartu ===== */
+  main{flex:1;width:100%;max-width:1000px;margin:-34px auto 0;padding:0 16px 26px;position:relative;z-index:2}
+  .grid{display:grid;grid-template-columns:1fr;gap:20px}
+  .frame{background:#fff;border-radius:28px;padding:9px;box-shadow:0 8px 24px rgba(13,59,49,.13),0 1px 3px rgba(0,0,0,.05);transition:transform .2s,box-shadow .2s}
+  .frame:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,59,49,.22)}
+  .frame:active{transform:scale(.98)}
+  a.kartu{
+    display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;position:relative;overflow:hidden;
+    min-height:150px;padding:20px 22px;border-radius:20px;
+    background-image:
+      linear-gradient(135deg,rgba(255,255,255,.045) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.045) 50%,rgba(255,255,255,.045) 75%,transparent 75%),
+      linear-gradient(120deg,var(--c1),var(--c2));
+    background-size:46px 46px,100% 100%;
+  }
+  a.kartu:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+  .ikon{flex:none;width:var(--ukuran-ikon);height:var(--ukuran-ikon);display:grid;place-items:center;font-size:3rem}
+  .ikon img{max-width:100%;max-height:100%;object-fit:contain}
+  .ikon i{display:none}
+  .teks{flex:1;text-align:center;padding-right:var(--ukuran-ikon)/4}
+  .teks strong{display:block;font-size:clamp(1.55rem,5.4vw,2rem);font-weight:700;letter-spacing:.02em;line-height:1.2}
+  .teks span{display:block;font-size:clamp(.88rem,3.4vw,1rem);font-weight:400;margin-top:2px}
+
+  /* Guru: hijau tua + bingkai emas + kilau atas/bawah */
+  .guru{--c1:var(--guru-1);--c2:var(--guru-2);border:2.5px solid var(--emas);
+        box-shadow:inset 0 0 22px rgba(233,207,134,.28),0 0 14px rgba(201,162,74,.45)}
+  .guru::before,.guru::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:90px;height:6px;border-radius:50%;
+        background:radial-gradient(ellipse at center,rgba(255,236,170,.95),rgba(255,236,170,0) 70%);filter:blur(1px)}
+  .guru::before{top:-3px}.guru::after{bottom:-3px}
+  .guru .ikon{color:var(--emas-terang)}
+
+  /* Admin: hijau sedang */
+  .admin{--c1:var(--admin-1);--c2:var(--admin-2)}
+  .admin .ikon{color:#e8f5e9}
+
+  /* Superadmin: emas, teks gelap */
+  .super{--c1:var(--super-1);--c2:var(--super-2);color:#1b1b1b;
+         background-image:
+           linear-gradient(135deg,rgba(255,255,255,.18) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.18) 75%,transparent 75%),
+           linear-gradient(120deg,var(--c1),var(--c2))}
+  .super .teks strong{font-weight:800}
+  .super .ikon{color:#222}
+
+  footer{text-align:center;font-size:.78rem;color:#3f6150;padding:12px 10px 18px}
+
+  /* ===== Laptop / layar lebar ===== */
+  @media (min-width:820px){
+    :root{--ukuran-ikon:104px}
+    header{padding-bottom:84px}
+    .wave{height:80px}
+    main{margin-top:-44px}
+    .grid{grid-template-columns:repeat(3,1fr);gap:26px}
+    a.kartu{flex-direction:column;justify-content:center;min-height:270px;gap:12px}
+    .teks{padding-right:0}
+  }
+  @media (prefers-reduced-motion:reduce){.frame{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <!-- Logo: ganti berkas logo.png (transparan). Jika berkas belum ada, tampil logo cadangan. -->
+    <div class="logo">
+      <img src="logo.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <svg style="display:none" viewBox="0 0 60 70" aria-hidden="true">
+        <path d="M30 3 L55 12 V34 C55 50 44 62 30 67 C16 62 5 50 5 34 V12 Z" fill="none" stroke="#c9a24a" stroke-width="3"/>
+        <text x="30" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#c9a24a">L</text>
+      </svg>
+    </div>
+    <h1>Pilih <b>Akses</b><br>Pengguna</h1>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,58 C380,58 760,58 1010,50 C1210,43 1320,18 1440,14 L1440,80 L0,80 Z" fill="#f6fbf7"/>
+      <path d="M0,58 C380,58 760,58 1010,50 C1210,43 1320,18 1440,14" fill="none" stroke="#c9a24a" stroke-width="3"/>
+      <path d="M0,63 C380,63 760,63 1010,55 C1210,48 1320,23 1440,19" fill="none" stroke="#e9cf86" stroke-width="1.2" opacity=".8"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <!-- Ikon: ganti berkas ikon-guru.png / ikon-admin.png / ikon-superadmin.png (PNG transparan, sekitar 256x256 px) -->
+    <div class="frame">
+      <a class="kartu guru" id="lnk-guru" href="#" target="_top" rel="noopener">
+        <div class="ikon"><img src="ikon-guru.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><i class="bi bi-mortarboard-fill"></i></div>
+        <div class="teks"><strong>GURU</strong><span>Unggah Soal &amp; Unduh Hasil</span></div>
+      </a>
+    </div>
+    <div class="frame">
+      <a class="kartu admin" id="lnk-admin" href="#" target="_top" rel="noopener">
+        <div class="ikon"><img src="ikon-admin.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><i class="bi bi-person-fill-check"></i></div>
+        <div class="teks"><strong>ADMIN</strong><span>Manajemen Sekolah &amp; Akun</span></div>
+      </a>
+    </div>
+    <div class="frame" id="bx-super">
+      <a class="kartu super" id="lnk-super" href="#" target="_top" rel="noopener">
+        <div class="ikon"><img src="ikon-superadmin.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><i class="bi bi-gear-wide-connected"></i></div>
+        <div class="teks"><strong>SUPERADMIN</strong><span>Kontrol Penuh &amp; Sistem</span></div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>&copy; 2026 Tim IT Smansa. All Rights Reserved.</footer>
+
+<script>
+/* ============ PENGATURAN: ISI URL /exec DARI MASING-MASING DEPLOYMENT ============ */
+const KONFIG = {
+  guru:  'https://script.google.com/macros/s/ISI_ID_DEPLOYMENT_GURU/exec',
+  admin: 'https://script.google.com/macros/s/ISI_ID_DEPLOYMENT_ADMIN/exec',
+  super: 'https://script.google.com/macros/s/ISI_ID_DEPLOYMENT_SUPERADMIN/exec',
+  tampilkanSuperadmin: true   // false = kartu Superadmin disembunyikan (tetap bisa dibuka lewat alamat portal + #sa)
+};
+/* =============================================================================== */
+
+(function () {
+  const peta = { guru: 'lnk-guru', admin: 'lnk-admin', super: 'lnk-super' };
+  Object.keys(peta).forEach(function (k) {
+    const a = document.getElementById(peta[k]), url = KONFIG[k];
+    a.href = url;
+    a.addEventListener('click', function (e) {
+      if (/ISI_ID/.test(url) || !/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec/.test(url)) {
+        e.preventDefault();
+        alert('URL halaman login "' + k + '" belum diisi. Edit bagian KONFIG pada index.html.');
+      }
+    });
+  });
+  if (!KONFIG.tampilkanSuperadmin && location.hash !== '#sa') document.getElementById('bx-super').style.display = 'none';
+})();
+</script>
+</body>
+</html>
