@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f4a3a">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="dns-prefetch" href="https://script.googleusercontent.com">
 <title>Pilih Akses Pengguna | CBT Smansa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -101,6 +103,12 @@
     .teks{padding-right:0}
   }
   @media (prefers-reduced-motion:reduce){.frame{transition:none}}
+  /* ===== Layar tunggu saat membuka halaman login ===== */
+  #ov{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      background:rgba(12,63,51,.82);color:#fff;text-align:center;padding:20px;font-weight:600}
+  #ov small{font-weight:400;opacity:.85}
+  #ov .sp{width:52px;height:52px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:var(--emas-terang);animation:putar .9s linear infinite}
+  @keyframes putar{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -150,6 +158,8 @@
   </div>
 </main>
 
+<div id="ov"><div class="sp"></div><div>Membuka halaman login...<br><small>Pembukaan pertama bisa memakan 3 sampai 8 detik</small></div></div>
+
 <footer>&copy; 2026 Tim IT Smansa. All Rights Reserved.</footer>
 
 <script>
@@ -171,9 +181,21 @@ const KONFIG = {
       if (/ISI_ID/.test(url) || !/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec/.test(url)) {
         e.preventDefault();
         alert('URL halaman login "' + k + '" belum diisi. Edit bagian KONFIG pada index.html.');
+        return;
       }
+      document.getElementById('ov').style.display = 'flex';
     });
+    // Bangunkan server Apps Script lebih awal saat kartu disentuh / diarahkan kursor
+    let sudah = false;
+    const panaskan = function () {
+      if (sudah || /ISI_ID/.test(url)) return; sudah = true;
+      try { fetch(url, { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); } catch (x) {}
+    };
+    a.addEventListener('pointerenter', panaskan);
+    a.addEventListener('touchstart', panaskan, { passive: true });
+    a.addEventListener('focus', panaskan);
   });
+  window.addEventListener('pageshow', function () { document.getElementById('ov').style.display = 'none'; });
   if (!KONFIG.tampilkanSuperadmin && location.hash !== '#sa') document.getElementById('bx-super').style.display = 'none';
 })();
 </script>
